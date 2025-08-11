@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySync</title>
+    <style>
+        :root {
+            --primary-color: #6366F1;
+            --accent-color: #3f83f8;
+            --text-color: #333333;
+            --link-color: #2563eb;
+            --background-color: #ffffff;
+            --light-gray: #f0f0f0;
+            --gray: #808080;
+            --dark-gray: #555;
+            --footer-bg: #f5f6fa;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background-color: var(--background-color);
+            padding: 0.1rem; 
+        }
+        .navbar {
+            display: flex;
+            margin: 0 auto;
+            max-width: 80%; 
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            overflow: hidden;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 900;
+            font-size:2rem ;
+        }
+        .mainlogo img {
+            height: 50px;
+            width: 50px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .mainlogo {
+            height: 50px;
+            width: 50px;
+            margin-right: 10px;
+        }
+        .logotext {
+            margin-left: 10px;
+            color: var(--primary-color);
+        }
+        .navitems {
+            display: flex;
+            gap: 1rem;
+            font-size: large;
+            font-weight: 500;
+        }
+        .navitems a {
+            font-size: larger;
+            color: #4A4A4A;
+            text-align: center;
+            transition: color 0.2s;
+        }
+        .navitems a:hover {
+            color: var(--primary-color);  
+        }
+        .contactus a {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .contactus a:hover {
+            background-color: var(--accent-color);
+        }
+        .navbar span {
+            color: #1F1F1F;
+        }
+        main {
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        /* HERO */
+        .heroleftbox {
+            animation: slideright 0.5s ease-out forwards;
+        }
+        @keyframes slideright {
+            0% {
+                opacity: 0;
+                transform: translateX(-100%);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0%);
+            }
+        }
+        .herocontainer {
+            display: flex;
+            margin: 0 auto;
+        }
+        .herosection {
+            display: flex;
+            justify-content: center;
+            padding-left: 11rem;
+            padding-right: 10rem;
+            padding-top: 4rem;
+            gap: 5rem;
+        }
+        .heroleftbox h2 {
+            font-size: 4rem;
+            color: var(--primary-color);
+        }
+        .heroleftbox #aboveh2 {
+            font-size: larger;
+            color: var(--primary-color);
+        }
+        .heroleftbox #belowh2 {
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+            font-size: larger;
+            color: #6B7280;
+        }
+        .heroleftbox #startnow {
+            margin-top: 2rem;
+            background-color: var(--primary-color);
+            border-radius: 8px;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            font-weight: 600;
+            box-shadow: 0 2px 10px #ccc;
+            transition: background 0.2s;
+        }
+        .heroleftbox #startnow:hover {
+            background-color: var(--accent-color);
+        }
+        .heroleftbox #taketour {
+            margin-left: 2rem;
+            background-color: #1F2937;
+            border-radius: 8px;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            font-weight: 600;
+            box-shadow: 0 2px 10px #ccc;
+        }
+        .herorightbox img {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            width: 350px;
+            height: 350px;
+            object-fit: cover;
+            background: #f4f4f4;
+        }
+        /* COMPANY */
+        .companycontainer {
+            text-align: center;
+            margin-top: 5rem;
+            animation: slideright 0.5s ease-out forwards;
+        }
+        .companycontent {
+            display: grid;
+            gap: 30px;
+            align-items: center;
+            justify-content: center;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            max-width: 600px;
+            margin: 1rem auto;
+            background-color: #F3F4F6;
+            border-radius: 12px;
+            padding: 20px;
+            color: #555;
+            text-align: center;
+        }
+        .companycontent img {  
+            height: 48px;
+            width: 48px;
+            object-fit: contain;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            background: #fff;
+        }
+        .companycontent span {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        /* ADVANTAGE CARDS */
+        .cardcontainer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto 1rem auto;
+            margin-top: 2rem;
+            text-align: center;
+            background-color: #ededed;
+            border-radius: 12px;
+            padding: 2rem;
+            overflow: hidden;
+        }
+        .cardcontainer h2 {
+            color: var(--primary-color);
+        }
+        .cards {
+            display: grid;
+            margin: 0 auto;
+            max-width: 1200px;
+            gap: 30px;
+            grid-template-columns: repeat(2,1fr);
+            grid-template-rows: repeat(3,1fr);
+            padding: 2rem 1rem 3rem 1rem;
+            border-radius: 12px;
+        }
+        .cards img {
+            height: 48px;
+            width: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 2px 1px  black;
+        }
+        .card1,.card2,.card3,.card4,.card5,.card6 {
+            padding: 20px;
+            border-radius: 12px;
+            color: #FFFFFF;
+            box-shadow: 0px 4px 16px rgba(0,0,0,0.04);
+        }
+        .card1 { background-color: #3B82F6; }
+        .card2 { background-color: #F43F5E; }
+        .card3 { background-color: #F59E0B; }
+        .card4 { background-color: #14B8A6; }
+        .card5 { background-color: #22C55E; }
+        .card6 { background-color: #8B5CF6; }
+        /* TESTIMONIALS */
+        .testimonials {
+            margin: 0 auto;
+            width: 100%;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+        .testimonials h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        .testimonialcards {
+            margin-top: 2rem;
+            display: grid;
+            gap: 4rem;
+            grid-template-columns: repeat(3,1fr);
+            align-items: stretch;
+        }
+        .testimonialcards img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0.7rem 0;
+        }
+        .testcard1, .testcard2, .testcard3 {
+            padding: 1.5rem 1rem 1rem 1rem;
+            border: solid #e0e0e0 1px;
+            border-radius: 12px;
+            background-color: #fbfafa;
+            box-shadow: 0px 2px 12px #e3e3e3;
+            transition: transform 0.3s cubic-bezier(.25,.8,.25,1);
+        }
+        #testcard:hover {
+            transform:scale(1.07);
+            box-shadow: 0px 8px 22px #dadada;
+        }
+        .testimonialcards p {
+            margin-bottom: 1rem;
+        }
+        .testimonialcards h3 {
+            margin-top: 0.3rem;
+            color: var(--primary-color);
+        }
+        .testimonialcards span {
+            margin-top: 1rem;
+            color: #6B7280;
+        }
+        /* NEWSLETTER */
+        .newsletter {
+            display: flex;
+            margin: 0 auto;
+            justify-content: center; 
+        }
+        .newscontent {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            width: 80%;
+            display: flex;
+            border: 1px solid #ddd;
+            overflow: hidden;
+            align-items: center;
+            gap: 2rem;
+            background-color: #F9FAFB;
+            border-radius: 16px;
+            box-shadow: 0 2px 20px #eaeaea;
+        }
+        .leftboximg img {
+            width: 320px;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #fff;
+        }
+        .rightboxcontent h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+        }
+        .rightboxcontent #emailinput {
+            margin-top: 1rem;
+            padding: 12px 16px; 
+            border-radius: 6px;
+            border: 1px solid #c6c6c6;
+            width: 250px;
+        }
+        .rightboxcontent #belowh22 {
+            margin-top: 1rem; 
+            color: #555;
+        }
+        .rightboxcontent button {
+            background-color: var(--primary-color);
+            padding: 0.65rem 1.5rem;
+            color: white;
+            border-radius: 6px;
+            border: none;
+            margin-left: 0.8rem;
+            font-weight: 600;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+        .rightboxcontent button:hover {
+            background-color: var(--accent-color);
+        }
+        .rightboxcontent .termsnc {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #808080;
+        }
+        .rightboxcontent .termsnc a {
+            color: #3B82F6;
+        }
+        .rightboxcontent {
+            padding: 1rem;
+        } 
+
+        /* FOOTER */
+        footer {
+            background: var(--footer-bg);
+            border-top: 1.5px solid #e8e9ee;
+            margin-top: 4rem;
+            padding: 0;
+        }
+        .footercontent {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 1rem 1.5rem 1rem;
+        }
+        .mainfooter {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+        .firstbox {
+            min-width: 210px;
+            max-width: 270px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .firstbox img {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-bottom: 0.7rem;
+            background: #fff;
+        }
+        #footertext {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+            color: var(--primary-color);
+            letter-spacing: 0.5px;
+        }
+        .firstbox p {
+            margin-bottom: 1.2rem;
+            color: #6B7280;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        .logobox1 {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        .logobox1 span img {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            object-fit: contain;
+            background: #fff;
+        }
+        .secondarybox {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            width: 100%;
+        }
+        .secondarybox > div {
+            min-width: 135px;
+        }
+        .secondarybox h3 {
+            font-size: 1.12rem;
+            color: var(--primary-color);
+            margin-bottom: 0.7rem;
+        }
+        .secondarybox p {
+            color: #555;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .secondarybox p:hover {
+            color: var(--accent-color);
+        }
+
+        .footercontent > p {
+            text-align: center;
+            color: #818181;
+            font-size: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive footer and layout */
+        @media screen and (max-width: 1024px) {
+            .herosection {
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem;
+                gap: 2rem;
+            }
+            .heroleftbox h2 {
+                font-size: 2.5rem;
+            }
+            .heroleftbox #belowh2, .heroleftbox #aboveh2 {
+                font-size: 1rem;
+            }
+            .heroleftbox {
+                text-align: center;
+            }
+            .herorightbox img {
+                width: 100%;
+                height: auto;
+                max-width: 330px;
+                margin: 0 auto;
+                display: block;
+            }
+            .newsletter .leftboximg img {
+                width: 260px;
+                height: 260px;
+            }
+            .secondarybox {
+                gap: 2rem;
+            }
+        }
+        @media screen and (max-width: 900px) {
+            .mainfooter {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: stretch;
+            }
+            .secondarybox {
+                grid-template-columns: repeat(2,1fr);
+                gap: 2rem;
+            }
+            .newscontent {
+                flex-direction: column;
+                gap: 1.2rem;
+                width: 97%;
+            }
+            .leftboximg img {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+        @media screen and (max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+                max-width: 95%;
+                padding: 1rem;
+            }
+            .contactus {
+                display: none;
+            }
+            .navitems {
+                display: none;
+            }
+            .herosection {
+                padding: 1rem;
+            }
+            .heroleftbox h2 {
+                font-size: 2rem;
+            }
+            .heroleftbox #startnow, .heroleftbox #taketour {
+                display: inline-block;
+                width: 100%;
+                margin: 0.5rem 0;
+            }
+            .companycontent {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .cards {
+                grid-template-columns: 1fr;
+                grid-template-rows: none;
+                padding: 1rem 0.5rem;
+            }
+            .testimonialcards {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .secondarybox {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .mainfooter {
+                gap: 1.5rem;
+            }
+            .footercontent {
+                padding: 1.5rem 0.3rem 1rem 0.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <header>
+            <div class="navbar">
+                <div class="mainlogo">
+                    <a href="#logo" class="logo">
+                        <img src="H.jpg" alt="mainlogo">
+                        <span class="logotext">StudySync</span>
+                    </a>
+                </div>
+                <div class="navitems">
+                    <a href="#home">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#Pricing">Pricing</a>
+                    <a href="#Blog">Blog</a>
+                    <a href="#About">About</a>
+                </div>
+                <div class="contactus">
+                    <a class="contactbutton" href="#contactus">Contact Us</a> 
+                </div>
+            </div>
+        </header>
+    </div>
+    <main>
+        <div class="herocontainer">
+            <div class="herosection">
+                <div class="heroleftbox">
+                    <p id="aboveh2">Very proud to introduce</p>
+                    <h2 id="herotext">Seamless Learning for Bright Futures</h2>
+                    <p id="belowh2">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum delectus, incidunt blanditiis eaque maxime dolore iusto libero ad eligendi autem?</p>
+                    <span><a id="startnow" href="#">Start Now</a></span>
+                    <span><a id="taketour" href="#">Take tour</a></span>
+                </div>
+                <div class="herorightbox">
+                    <img class="heroimg" src="backgorund-fullcolor.jpg" alt="Hero img">
+                </div>
+            </div>
+        </div>
+        <div class="companycontainer">
+            <h2>Trusted By The BEST</h2>
+            <div class="companycontent">
+                <div class="company1">
+                    <img src="google.jpg" alt="google">
+                    <span>Google</span>
+                </div>
+                <div class="company2">
+                    <img src="microsoft.png" alt="microsoft">
+                    <span>Microsoft</span>
+                </div>
+                <div class="company3">
+                    <img src="Facebook_logo_(square).png" alt="facebook">
+                    <span>Facebook</span>
+                </div>
+                <div class="company4">
+                    <img src="linkedin.png" alt="linkedin">
+                    <span>LinkedIn</span>
+                </div>
+            </div>
+        </div>
+        <div class="cardcontainer">
+            <h2>Our Competetive advantage</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maxime ipsam, impedit ullam omnis ducimus fugiat?</p>
+            <div class="cardswrapper">
+                <div class="cards">
+                    <div class="card1">
+                        <img src="H.jpg" alt="hhhh">
+                        <h3>Personalized Learning</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officia assumenda dolore sit?</p>
+                    </div>
+                    <div class="card2">
+                        <img src="H.jpg" alt="hhhh">
+                        <h3>Affordability</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officia assumenda dolore sit?</p>
+                    </div>
+                    <div class="card3">
+                        <img src="H.jpg" alt="hhhh">
+                        <h3>Industry Partnerships</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officia assumenda dolore sit?</p>
+                    </div>
+                    <div class="card4">
+                        <img src="H.jpg" alt="hhhh">
+                        <h3>Innovative Technology</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officia assumenda dolore sit?</p>
+                    </div>
+                    <div class="card5">
+                        <img src="H.jpg" alt="hhhh">
+                        <h3>Responsive Support</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officia assumenda dolore sit?</p>
+                    </div>
+                    <div class="card6">
+                        <img src="H.jpg" alt="hhhh">
+                        <h3>Analytics & Support</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officia assumenda dolore sit?</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonials">
+            <h2>What Others Say About Us</h2>
+            <div class="testimonialcards">
+                <div id="testcard" class="testcard1">
+                    <p>"I Have Depression"</p>
+                    <img src="Tony_Soprano_(The_Sopranos_Family_Tree)_cropped.jpg" alt="background">
+                    <h3>Tony Soprano</h3>
+                    <span>Chill Guy</span>
+                </div>
+                <div id="testcard" class="testcard2">
+                    <p>"I Know Nothing"</p>
+                    <img src="jon snow.jpeg" alt="bhjoiasdc">
+                    <h3>Jon Snow</h3>
+                    <span>King In The North</span>
+                </div>
+                <div id="testcard" class="testcard3">
+                    <p>"Say My Name"</p>
+                    <img src="Walter_White_S5B.png" alt="rfaefdas">
+                    <h3>Walter White</h3>
+                    <span>Chemistry Teacher</span>
+                </div>
+            </div>
+        </div>
+        <div class="newsletter">
+            <div class="newscontent">
+                <div class="leftboximg">
+                    <img src="backgorund-fullcolor.jpg" alt="">
+                </div>
+                <div class="rightboxcontent">
+                    <h2>Get the latest updates</h2>
+                    <span id="belowh22">Sign up to our newsletter</span>
+                    <div class="inputbox">
+                        <input id="emailinput" type="text" placeholder="Email">
+                        <button>Send</button> <br>
+                        <div class="termsnc">
+                            <span>By Signing to our newsletter you agree to our</span>
+                            <span><a href="#">Terms & Conditions</a></span>
+                            <span>and</span>
+                            <span><a href="#">Privacy Policy</a></span>
+                        </div>
+                    </div>     
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="footercontent">
+            <div class="mainfooter">
+                <div class="firstbox">
+                    <span><img src="H.jpg" alt=""></span>
+                    <span id="footertext">StudySync</span>
+                    <p>Seamless Learning for Bright Futures</p>
+                    <div class="logobox1">
+                        <span><img src="google.jpg" alt="Google"></span>
+                        <span><img src="Facebook_logo_(square).png" alt="Facebook"></span>
+                        <span><img src="linkedin.png" alt="LinkedIn"></span>
+                        <span><img src="microsoft.png" alt="Microsoft"></span>
+                    </div>
+                </div>
+                <div class="secondarybox">
+                    <div class="secondbox">
+                        <h3 id="products">Products</h3>
+                        <p id="overview">Overview</p>
+                        <p id="solutions">Solutions</p>
+                        <p id="pricing">Pricing</p>
+                        <p id="customers">Customers</p>
+                    </div>
+                    <div class="thirdbox">
+                        <h3 id="company">Company</h3>
+                        <p id="about">About</p>
+                        <p id="investorrelations">Investor Relations</p>
+                        <p id="jobs">Jobs</p>
+                        <p id="press">Press</p>
+                    </div>
+                    <div class="fourthbox">
+                        <h3 id="support">Support</h3>
+                        <p id="contact">Contact</p>
+                        <p id="documentation">Documentation</p>
+                        <p id="chat">Chat</p>
+                        <p id="faq">FAQ</p>
+                    </div>
+                    <div class="fifthbox">
+                        <h3 id="legal">Legal</h3>
+                        <p id="termsofservice">Terms of Service</p>
+                        <p id="privacypolicy">Privacy Policy</p>
+                        <p id="cookiesettings">Cookie Settings</p>
+                        <p id="blog">Blog</p>
+                    </div>
+                </div>
+            </div>
+            <p>&copy;2025 All Rights Reserved | Made with ❤️ By Jerryy</p>
+        </div>
+    </footer>
+</body>
+</html>
